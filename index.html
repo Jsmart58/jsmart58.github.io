@@ -35,9 +35,9 @@ footer p { margin: 6px 0; }
 .card:hover { transform: translateY(-8px); box-shadow: 0 16px 32px rgba(15,32,64,.22); border-color: #c9a227; }
 .button { transition: transform .25s ease, box-shadow .25s ease, background .25s ease; }
 .button:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 10px 20px rgba(201,162,39,.45); }
-.laugh { position: fixed; font-size: 44px; line-height: 1; pointer-events: none; z-index: 6; animation: laugh-rise 1.8s ease-out forwards; }
-  @keyframes laugh-rise { 0% { transform: translateY(0) scale(.6); opacity: 0; } 15% { opacity: 1; transform: translateY(-18px) scale(1.15); } 100% { transform: translateY(-140px) scale(1); opacity: 0; } }
-  @media (prefers-reduced-motion: reduce) { .card { opacity: 1; transform: none; transition: none; } .laugh { display: none; } }
+.welcome { position: fixed; font-size: 28px; font-weight: bold; color: #0f2040; text-shadow: 0 1px 0 #ffffff, 0 0 12px rgba(255,255,255,.9); white-space: nowrap; line-height: 1; pointer-events: none; z-index: 6; animation: welcome-rise 1.8s ease-out forwards; }
+  @keyframes welcome-rise { 0% { transform: translateY(0) scale(.6); opacity: 0; } 15% { opacity: 1; transform: translateY(-18px) scale(1.15); } 100% { transform: translateY(-140px) scale(1); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .card { opacity: 1; transform: none; transition: none; } .welcome { display: none; } }
 </style>
 </head>
 <body>
@@ -106,9 +106,9 @@ footer p { margin: 6px 0; }
 var cards = document.querySelectorAll('.card');
 function showCard(c) { c.classList.add('visible'); }
 if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (entries) { entries.forEach(function (e) { if (e.isIntersecting) { showCard(e.target); io.unobserve(e.target); } }); }, { threshold: .15 }); cards.forEach(function (c) { io.observe(c); }); } else { cards.forEach(showCard); }
-var lastLaughY = window.scrollY, totalLaughScroll = 0;
-  function spawnLaugh() { var s = document.createElement('span'); s.className = 'laugh'; s.textContent = Math.random() < 0.5 ? '\uD83D\uDE02' : '\uD83E\uDD23'; s.style.left = (5 + Math.random() * 85) + 'vw'; s.style.top = (window.innerHeight * 0.55 + Math.random() * window.innerHeight * 0.3) + 'px'; s.style.fontSize = (36 + Math.random() * 22) + 'px'; document.body.appendChild(s); setTimeout(function () { s.remove(); }, 1900); }
-  window.addEventListener('scroll', function () { var y = window.scrollY; var moved = Math.abs(y - lastLaughY); lastLaughY = y; totalLaughScroll += moved; var count = 2 + Math.min(6, Math.floor(moved / 50)); for (var i = 0; i < count; i++) { spawnLaugh(); } }, { passive: true });
+var lastWelcomeY = window.scrollY, totalWelcomeScroll = 0;
+  function spawnWelcome() { var s = document.createElement('span'); s.className = 'welcome'; s.textContent = "You're welcome"; s.style.left = (5 + Math.random() * 55) + 'vw'; s.style.top = (window.innerHeight * 0.55 + Math.random() * window.innerHeight * 0.3) + 'px'; s.style.fontSize = (22 + Math.random() * 12) + 'px'; document.body.appendChild(s); setTimeout(function () { s.remove(); }, 1900); }
+  window.addEventListener('scroll', function () { var y = window.scrollY; var moved = Math.abs(y - lastWelcomeY); lastWelcomeY = y; totalWelcomeScroll += moved; var count = 2 + Math.min(6, Math.floor(moved / 50)); for (var i = 0; i < count; i++) { spawnWelcome(); } }, { passive: true });
 </script>
 </body>
 </html>
