@@ -106,8 +106,8 @@ footer p { margin: 6px 0; }
 var cards = document.querySelectorAll('.card');
 function showCard(c) { c.classList.add('visible'); }
 if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (entries) { entries.forEach(function (e) { if (e.isIntersecting) { showCard(e.target); io.unobserve(e.target); } }); }, { threshold: .15 }); cards.forEach(function (c) { io.observe(c); }); } else { cards.forEach(showCard); }
-var lastWelcomeY = window.scrollY, totalWelcomeScroll = 0;
-  function spawnWelcome() { var s = document.createElement('span'); s.className = 'welcome'; s.textContent = "You're welcome"; s.style.left = (5 + Math.random() * 55) + 'vw'; s.style.top = (window.innerHeight * 0.55 + Math.random() * window.innerHeight * 0.3) + 'px'; s.style.fontSize = (22 + Math.random() * 12) + 'px'; document.body.appendChild(s); setTimeout(function () { s.remove(); }, 1900); }
+var lastWelcomeY = window.scrollY, totalWelcomeScroll = 0, welcomeColourIndex = 0;
+  function spawnWelcome() { var s = document.createElement('span'); s.className = 'welcome'; s.textContent = "You're welcome"; var welcomeColours = ['#e91e63', '#ff6f00', '#009688', '#2962ff', '#aa00ff', '#d50000']; s.style.color = welcomeColours[welcomeColourIndex++ % welcomeColours.length]; s.style.left = (5 + Math.random() * 55) + 'vw'; s.style.top = (window.innerHeight * 0.55 + Math.random() * window.innerHeight * 0.3) + 'px'; s.style.fontSize = (22 + Math.random() * 12) + 'px'; document.body.appendChild(s); setTimeout(function () { s.remove(); }, 1900); }
   window.addEventListener('scroll', function () { var y = window.scrollY; var moved = Math.abs(y - lastWelcomeY); lastWelcomeY = y; totalWelcomeScroll += moved; var count = 2 + Math.min(6, Math.floor(moved / 50)); for (var i = 0; i < count; i++) { spawnWelcome(); } }, { passive: true });
 </script>
 </body>
